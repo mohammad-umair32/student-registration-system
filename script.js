@@ -3,7 +3,7 @@ const stdName = document.querySelector('#student-name')
 const stdID = document.querySelector('#student-id')
 const stdEmail = document.querySelector('#student-email')
 const stdNumber = document.querySelector('#number')
-const stdContainer = document.querySelector('.students-container')
+const stdContainer = document.querySelector('.students-list')
 
 
 form.addEventListener('submit',(e)=>{
@@ -30,9 +30,16 @@ function displayStudents() {
 
     const students = JSON.parse(localStorage.getItem("students")) || [];
 
-    stdContainer.innerHTML = `<h2 class="rightHead">Registered Students</h2>`
+    stdContainer.innerHTML = ''
+
+    if (students.length === 0) {
+    stdContainer.innerHTML = `
+        <p class="no-data">No student record found</p>
+    `
+    return
+    }
     
-    students.forEach((student) => {
+    students.forEach((student,index) => {
         
         const card = document.createElement('div')
         card.classList.add('student-card')
@@ -47,11 +54,25 @@ function displayStudents() {
 
           <div class="student-actions">
             <button class="edit-btn">Edit</button>
-            <button class="delete-btn">Delete</button>
+            <button class="delete-btn" data-index="${index}">Delete</button>
           </div>
         `
 
         stdContainer.appendChild(card)
+
+        // delete student record 
+        const deleteBtn = card.querySelector('.delete-btn')
+
+        deleteBtn.addEventListener('click', () => {
+    
+        let students = JSON.parse(localStorage.getItem("students")) || []
+        students.splice(index, 1)
+        localStorage.setItem("students", JSON.stringify(students))
+
+        displayStudents()
+
+        })
+
     });
 }
 
