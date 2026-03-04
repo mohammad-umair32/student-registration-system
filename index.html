@@ -1,47 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Student Registration Form</title>
-</head>
-<body>
+  </head>
+  <body>
     <div class="main-container">
-        <div class="left">
-            <div class="form-card">
-                <h2>Student Detail Form</h2>
-                <form action="#">
 
-                <div class="form-group">
-                  <label for="student-name">Student Name</label>
-                  <input type="text" id="student-name" name="student_name" placeholder="Enter full name" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="student-id">Student ID</label>
-                  <input type="text" id="student-id" name="id" placeholder=".g. 2026-IT-101" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="student-email">Student Email</label>
-                  <input type="email" id="student-email" name="student_email" placeholder="email@example.com" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="contact-number">Contact Number</label>
-                  <input type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10"title="Please enter exactly 10 digits" required>
-                </div>
-
-                <button type="submit" class="submit-btn">Submit Details</button>
-                
-                </form>
+      <!--------- Left section  ---------->
+      <div class="left">
+        <div class="form-card">
+          <h2>Student Detail Form</h2>
+          <form action="#">
+            <div class="form-group">
+              <label for="student-name">Student Name</label>
+              <input
+                type="text"
+                id="student-name"
+                name="student_name"
+                placeholder="Enter full name"
+                required
+              />
             </div>
-        </div>
 
-        <div class="right">
-            <h1>Hello</h1>
+            <div class="form-group">
+              <label for="student-id">Student ID</label>
+              <input
+                type="text"
+                id="student-id"
+                name="id"
+                placeholder="Enter Student ID"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="student-email">Student Email</label>
+              <input
+                type="email"
+                id="student-email"
+                name="student_email"
+                placeholder="email@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-number">Contact Number</label>
+              <input
+                type="tel"
+                id="number"
+                placeholder="Enter mobile number (10 digits)"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Please enter exactly 10 digits"
+                required
+              />
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Details</button>
+          </form>
         </div>
+      </div>
+      
+      <!----------- Right section  ------------>
+      <div class="right">
+        
+      </div>
     </div>
-</body>
+
+    <script src="script.js"></script>
+  </body>
 </html>
