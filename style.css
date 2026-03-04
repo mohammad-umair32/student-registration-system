@@ -29,8 +29,10 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
-    background-color: antiquewhite;
+    align-items: flex-start;
+    padding-top: 40px;
+    background-color: var(--bg-light);
+    overflow-y: auto;
 }
 
 .form-card {
@@ -100,3 +102,75 @@
 .submit-btn:hover {
     background-color: #1d4ed8;
 }
+
+
+/******** Right section  **********/
+
+.students-container{
+    width:100%;
+    max-width:500px;
+    max-height:80vh;
+}
+
+.students-container h2{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-blue);
+    display: inline-block;
+    padding-bottom:5px;
+}
+
+.student-card{
+    background:white;
+    border:1px solid var(--border-color);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:16px;
+    box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.student-details h3{
+    margin-bottom:8px;
+    color:var(--text-main);
+    font-family:sans-serif;
+}
+
+.student-details p{
+    color:#64748b;
+    font-size:0.9rem;
+    margin-bottom:4px;
+}
+
+.student-actions{
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+}
+
+.edit-btn{
+    background:var(--primary-blue);
+    border:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn{
+    background:#ef4444;
+    border:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.edit-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
