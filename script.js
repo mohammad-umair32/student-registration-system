@@ -4,10 +4,15 @@ const stdID = document.querySelector('#student-id')
 const stdEmail = document.querySelector('#student-email')
 const stdNumber = document.querySelector('#number')
 const stdContainer = document.querySelector('.students-list')
+const submitBtn = document.querySelector('.submit-btn')
+console.log(submitBtn);
 
 
+
+let editIndex = null;
 form.addEventListener('submit',(e)=>{
     e.preventDefault()
+
     const student = {
         id: stdID.value,
         name: stdName.value,
@@ -15,13 +20,21 @@ form.addEventListener('submit',(e)=>{
         contact: stdNumber.value
     }
 
-    let students = JSON.parse(localStorage.getItem("students")) || [];
-    students.push(student)
-    localStorage.setItem("students", JSON.stringify(students));
+    let students = JSON.parse(localStorage.getItem("students")) || []
 
-    console.log(students)
+    if(editIndex !== null){
+        students[editIndex] = student
+        editIndex = null
+    }else{
+        students.unshift(student)
+    }
+
+    localStorage.setItem("students", JSON.stringify(students))
 
     form.reset()
+
+    submitBtn.textContent = "Submit Details"
+    form.scrollIntoView({ behavior: "smooth" })
 
     displayStudents()
 })
@@ -44,6 +57,10 @@ function displayStudents() {
         const card = document.createElement('div')
         card.classList.add('student-card')
 
+        if (index === editIndex) {
+        card.classList.add("editing");
+        }
+
         card.innerHTML = `
           <div class="student-details">
             <h3>${student.name}</h3>
@@ -53,10 +70,14 @@ function displayStudents() {
           </div>
 
           <div class="student-actions">
-            <button class="edit-btn">Edit</button>
+            <button class="edit-btn"  data-index="${index}">Edit</button>
             <button class="delete-btn" data-index="${index}">Delete</button>
           </div>
         `
+
+        if(students.length > 3){
+        stdContainer.style.overflowY = "auto"
+        }
 
         stdContainer.appendChild(card)
 
@@ -70,8 +91,28 @@ function displayStudents() {
         localStorage.setItem("students", JSON.stringify(students))
 
         displayStudents()
+        })
+
+        // edit student record
+        const editBtn = card.querySelector('.edit-btn')
+
+        editBtn.addEventListener('click', () => {
+
+        let students = JSON.parse(localStorage.getItem("students")) || []
+
+        const student = students[index]
+
+        stdName.value = student.name
+        stdID.value = student.id
+        stdEmail.value = student.email
+        stdNumber.value = student.contact
+
+        editIndex = index
+        submitBtn.textContent = "Update Student"
+        displayStudents()
 
         })
+
 
     });
 }
